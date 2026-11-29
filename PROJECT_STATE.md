@@ -10,13 +10,14 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - 不覆盖 /Applications/Compositor.app；中文预览为独立 local.compositor.zh。
 - 只翻译显示边界；不改文档模型、枚举 rawValue、快捷键/功能标识、用户文件名或图层名。构建成功不等于完整目标 VERIFIED。
 
-## 当前基线及交付（2026-11-28）
+## 当前基线及交付（2026-11-29）
 
-- 官方 1.7.6，固定源码 3fa8b44fe37faf452ea80fb18c367b130113f67e。汉化提交 f2ecbe821de4fddd4c220c5f0c225b3ddb512c3f。
-- 跟进 GIF 时间轴布局/逐帧滑动、缩放控件及标签样式；补齐放大、缩小、帧延迟、GIF 帧和动态帧序号辅助提示。词库 913 条，静态候选 0。Document/ProjectStore 与固定上游一致，项目格式仍为 23。
-- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v1.7.6-zh.preview.1) ZIP 已上传，13,389,031 字节，SHA256 b8436cad9326a1d2908069940ac1449ec616f2f8d27bf916eaa93fd629bf0213，附 SHA256SUMS.txt。
-- [构建 46096394199](https://github.com/skyyzc/Compositor-ZH/actions/runs/46096394199) 通过 14 项本地化检查和 50 套件、430 项云端测试（58.104 秒），日志 TEST SUCCEEDED。实际中文布局、GIF/视频交互待人工验收。
-- [发布 46097297201](https://github.com/skyyzc/Compositor-ZH/actions/runs/46097297201) 成功，已核对资产 uploaded、大小和摘要。未操作桌面、启动、安装或替换应用。
+- 官方 1.8.1，固定源码 12df22206a11a997b806e3f618ff71304eceef41。汉化提交 2171a3eb74c06945871514639f2e40557076746c。
+- 新增设置页、浅色外观、MCP 连接说明与授权弹窗中文；原生面板标题统一译名。词库 954 条，静态候选 0，文档格式仍为 23。原生 Lasso 改用 CompositorSegmentedPicker，回归断言随上游结构更新并继续验证原始选择值。
+- 更新页指向中文仓库，官方自动更新关闭；MCP 助手识别 local.compositor.zh，独立中文版路径。配置协议、模型、快捷键标识保持上游；未执行真实连接或修改用户 AI 应用配置。
+- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v1.8.1-zh.preview.1) ZIP uploaded，13,800,995 字节，SHA256 7a3f3c0a28fcc812e6e46c4c86b6a5fd13bda44100c52b536b76389eb49edd22，附 SHA256SUMS.txt。
+- [构建 46214087278](https://github.com/skyyzc/Compositor-ZH/actions/runs/46214087278) 通过 14 项本地化检查及 53 套件、453 项云端测试（55.799 秒），TEST SUCCEEDED；新增 EditorAutomationTests、MCPConnectTests、GuideTests 通过。实际设置/浅色布局、授权及连接体验待人工验收。
+- [发布 46215032055](https://github.com/skyyzc/Compositor-ZH/actions/runs/46215032055) 成功，已核对资产大小和摘要。未操作桌面、启动、安装或替换应用。
 
 ## 实现与证据边界
 
@@ -41,7 +42,7 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - automationId=compositor，ACTIVE，每天上海时间 10:00 返回本聊天检查官方正式发行版；版本及待处理状态无变化则保持安静，不重复构建/通知。
 - 新版本出现则继续翻译、定向回归和云端构建，仅在新产物、实质失败或必须用户操作时通知。未截图验收的版本仅发布预览；禁止自动替换用户已验收版本。
 - 任务涉及本地文件时需电脑开机、Codex 运行。
-- NEXT：等待用户对 1.7.6 GIF 时间轴/缩放控件、视频交互及既有编辑界面的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
+- NEXT：等待用户对 1.8.1 设置页、浅色外观、MCP 授权/连接和既有编辑界面的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
 
 ## 本轮变更 1.6.3 → 1.6.4（2026-11-05）
 
