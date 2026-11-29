@@ -62,6 +62,9 @@ jobs:
           -only-testing:CompositorTests/BrushTests
           -only-testing:CompositorTests/BrushIntersectionTests
           -only-testing:CompositorTests/RasterSnapshotTests
+          -only-testing:CompositorTests/EditorAutomationTests
+          -only-testing:CompositorTests/MCPConnectTests
+          -only-testing:CompositorTests/GuideTests
           -only-testing:CompositorTests/GPUCanvasTests
           -only-testing:CompositorTests/CropTests
           -only-testing:CompositorTests/LayerAlignTests

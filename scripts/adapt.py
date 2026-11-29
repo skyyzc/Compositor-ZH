@@ -250,4 +250,31 @@ nonisolated func compositorZh(_ value: String) -> String {
     text = text.replace('muted ? "Unmute movie" : "Mute movie"', 'compositorZh(muted ? "Unmute movie" : "Mute movie")')
     text = text.replace('Text(failure)', 'Text(compositorZh(failure))')
     path.write_text(text)
+    path = output / 'Compositor/UI/CompositorSettingsView.swift'
+    text = path.read_text()
+    for value in ['tab.rawValue', '$0.rawValue', 'mcpDescription', 'note', 'problem', 'label', 'value']:
+        text = text.replace('Text(' + value + ')', 'Text(compositorZh(' + value + '))')
+    text = text.replace('.accessibilityLabel(tab.rawValue)', '.accessibilityLabel(compositorZh(tab.rawValue))')
+    text = text.replace('.accessibilityHint(mcpDescription)', '.accessibilityHint(compositorZh(mcpDescription))')
+    text = text.replace('Button(connect.claudeWaiting ? "Open Again" : "Connect")', 'Button(compositorZh(connect.claudeWaiting ? "Open Again" : "Connect"))')
+    text = text.replace('Button(copied ? "Copied" : "Copy Setup")', 'Button(compositorZh(copied ? "Copied" : "Copy Setup"))')
+    text = text.replace('updater.checkForUpdates()', 'openURL(URL(string: "https://github.com/skyyzc/Compositor-ZH/releases")!)')
+    text = text.replace('.disabled(!canCheck)', '.disabled(false)')
+    text = text.replace('updater.automaticallyChecksForUpdates = $0', 'updater.automaticallyChecksForUpdates = false')
+    text = text.replace('.toggleStyle(.checkbox)', '.toggleStyle(.checkbox).disabled(true)')
+    text = text.replace('https://github.com/robbietilton/Compositor/releases', 'https://github.com/skyyzc/Compositor-ZH/releases')
+    path.write_text(text)
+    path = output / 'Compositor/UI/PanelTitleBar.swift'
+    path.write_text(path.read_text().replace('window.title = title', 'window.title = compositorZh(title)'))
+    path = output / 'Compositor/IO/EditorAutomation.swift'
+    text = path.read_text()
+    text = re.sub(r'(alert\.(?:messageText|informativeText) = )("[^"\n]*")', r'\1compositorZh(\2)', text)
+    text = re.sub(r'(addButton\(withTitle: )("[^"\n]*")', r'\1compositorZh(\2)', text)
+    path.write_text(text)
+    # Route the bundled MCP helper to this independent Chinese app.
+    path = output / 'CompositorMCP/main.swift'
+    path.write_text(path.read_text().replace('com.wonderassembly.compositor', 'local.compositor.zh'))
+    path = output / 'Compositor/IO/MCPConnect.swift'
+    text = path.read_text().replace('/Applications/Compositor.app', '/Applications/Compositor 中文.app').replace('com.wonderassembly.compositor', 'local.compositor.zh')
+    path.write_text(text)
     return changes
