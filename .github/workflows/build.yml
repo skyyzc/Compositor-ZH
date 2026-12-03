@@ -88,6 +88,7 @@ jobs:
           -only-testing:CompositorTests/BrushRecoveryTests
           -only-testing:CompositorTests/PencilTests
           -only-testing:CompositorTests/ScrollZoomTests
+          -only-testing:CompositorTests/PSDRoundTripTests
           -only-testing:CompositorTests/PSDExportTests
           -only-testing:CompositorTests/LayerRowDragTests
           -only-testing:CompositorTests/ColorPickerTests
