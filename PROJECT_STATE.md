@@ -10,14 +10,14 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - 不覆盖 /Applications/Compositor.app；中文预览为独立 local.compositor.zh。
 - 只翻译显示边界；不改文档模型、枚举 rawValue、快捷键/功能标识、用户文件名或图层名。构建成功不等于完整目标 VERIFIED。
 
-## 当前基线及交付（2026-12-03）
+## 当前基线及交付（2026-12-05）
 
-- 官方 1.8.2，固定源码 1a0e060a2abcd75cc331945f639bfd1e83c90b98。汉化提交 83891e2bc56f3a440586c07694259bda2abf8a6f。
-- 官方 PSD 导出内存优化、自动化参数校验修复，无新增 UI 文案；复用 954 条译文，静态候选 0，项目格式仍为 23。Document/ProjectStore 与固定上游一致。
-- 保留 1.8.1 设置/浅色外观、授权及面板标题中文；更新页指向中文仓库，官方自动更新关闭；内置 MCP 助手识别独立中文版。未执行真实连接或修改用户 AI 应用配置。
-- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v1.8.2-zh.preview.1) ZIP uploaded，13,813,596 字节，SHA256 7657dc52dea3ace3a79cc8d2f24d6c41d999ba1287c075f859e8df48de382a71，附 SHA256SUMS.txt。
-- [构建 47016624948](https://github.com/skyyzc/Compositor-ZH/actions/runs/47016624948) 通过 14 项本地化检查及 54 套件、487 项云端测试（69.427 秒），TEST SUCCEEDED；新增 PSDRoundTripTests 通过。实际设置/浅色布局、MCP 连接、大型项目导出内存表现待人工验收。
-- [发布 47018292083](https://github.com/skyyzc/Compositor-ZH/actions/runs/47018292083) 成功，已核对资产大小和摘要。未操作桌面、启动、安装或替换应用。
+- 官方 1.8.3，固定源码 8279832654fe58b8e9bf0e27250465f6dcf92e2a。汉化提交 52f39aecfec0854e638faa372c582bf93d05d693。
+- 跟进 WebP 导出、PSD 读写和缩放字段布局改动；补齐动态无损质量及格式帮助。词库 956 条，静态候选 0；项目格式仍为 23。分发包含 libwebp COPYING/PATENTS。Document/ProjectStore 与固定上游一致。
+- 保留设置/浅色外观、授权及面板标题中文；更新页指向中文仓库，官方自动更新关闭；内置 MCP 助手识别独立中文版。未执行真实连接或修改用户 AI 应用配置。
+- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v1.8.3-zh.preview.1) ZIP uploaded，14,241,825 字节，SHA256 c64483c682cf228018620ada45fdb83d7979c2f2c9ddcf28ab289ec52fa8949b，附 SHA256SUMS.txt。
+- [构建 47465274719](https://github.com/skyyzc/Compositor-ZH/actions/runs/47465274719) 通过 14 项本地化检查及 55 套件、492 项云端测试（68.286 秒），TEST SUCCEEDED；新增 WebPExportTests 通过。实际导出界面、文件使用、大型项目性能和 MCP 连接待人工验收。
+- [发布 47466298561](https://github.com/skyyzc/Compositor-ZH/actions/runs/47466298561) 成功，已核对资产大小和摘要。未操作桌面、启动、安装或替换应用。
 
 ## 实现与证据边界
 
@@ -42,7 +42,7 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - automationId=compositor，ACTIVE，每天上海时间 10:00 返回本聊天检查官方正式发行版；版本及待处理状态无变化则保持安静，不重复构建/通知。
 - 新版本出现则继续翻译、定向回归和云端构建，仅在新产物、实质失败或必须用户操作时通知。未截图验收的版本仅发布预览；禁止自动替换用户已验收版本。
 - 任务涉及本地文件时需电脑开机、Codex 运行。
-- NEXT：等待用户对 1.8.2 PSD 导出、设置/浅色外观及 MCP 连接的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
+- NEXT：等待用户对 1.8.3 WebP/PSD 导出、设置/浅色外观及 MCP 连接的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
 
 ## 本轮变更 1.6.3 → 1.6.4（2026-11-05）
 
