@@ -955,3 +955,5 @@ Local MCP clients can view and edit open projects, import media, and save or exp
 Don’t Allow	不允许
 Allow	允许
 Text fields keep standard macOS editing keys. Dialogs share the Apply/Cancel assignments above. Numeric fields use Up/Down, with Shift for larger steps. Standard macOS commands include ⌘Q to quit and ⌃⌘F for full screen.	文本框使用标准 macOS 编辑按键。对话框共用上面的应用/取消快捷键。数值框使用上/下方向键，按住 Shift 可增大步长。标准 macOS 命令包括 ⌘Q 退出和 ⌃⌘F 全屏。
+Lossless	无损
+At 100%, WebP is lossless: every pixel is kept, as in a PNG.	质量为 100% 时，WebP 为无损格式：与 PNG 一样保留每个像素。

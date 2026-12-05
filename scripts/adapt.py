@@ -223,7 +223,7 @@ nonisolated func compositorZh(_ value: String) -> String {
     path.write_text(path.read_text().replace('"Adjustment layers left out: “Levels”"', '"已省略调整图层：“Levels”"'))
 
     path = output / 'Compositor/UI/ExportAsSheet.swift'
-    text = path.read_text().replace('Other formats: TIFF, PDF and GIF', '其他格式：TIFF、PDF 和 GIF')
+    text = path.read_text().replace('Other formats: WebP for the web, TIFF, PDF and GIF', '其他格式：用于网页的 WebP、TIFF、PDF 和 GIF').replace('Other formats: TIFF, PDF and GIF', '其他格式：TIFF、PDF 和 GIF')
     text = text.replace(', EXR to keep light brighter than white', '、可保留超白亮度的 EXR')
     text = text.replace(', Channel Pack for game textures, and PSD to keep the layers for Photoshop', '、用于游戏纹理的通道打包，以及为 Photoshop 保留图层的 PSD')
     path.write_text(text)
@@ -276,5 +276,9 @@ nonisolated func compositorZh(_ value: String) -> String {
     path.write_text(path.read_text().replace('com.wonderassembly.compositor', 'local.compositor.zh'))
     path = output / 'Compositor/IO/MCPConnect.swift'
     text = path.read_text().replace('/Applications/Compositor.app', '/Applications/Compositor 中文.app').replace('com.wonderassembly.compositor', 'local.compositor.zh')
+    path.write_text(text)
+    path = output / 'Compositor/UI/ExportAsSheet.swift'
+    text = path.read_text().replace('? "Lossless" :', '? compositorZh("Lossless") :')
+    text = text.replace('? "At 100%, WebP is lossless: every pixel is kept, as in a PNG." :', '? compositorZh("At 100%, WebP is lossless: every pixel is kept, as in a PNG.") :')
     path.write_text(text)
     return changes

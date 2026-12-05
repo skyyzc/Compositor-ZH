@@ -89,6 +89,7 @@ jobs:
           -only-testing:CompositorTests/PencilTests
           -only-testing:CompositorTests/ScrollZoomTests
           -only-testing:CompositorTests/PSDRoundTripTests
+          -only-testing:CompositorTests/WebPExportTests
           -only-testing:CompositorTests/PSDExportTests
           -only-testing:CompositorTests/LayerRowDragTests
           -only-testing:CompositorTests/ColorPickerTests
@@ -101,6 +102,7 @@ jobs:
         run: |
           mkdir -p dist
           cp LICENSE 'build/Build/Products/Debug/Compositor 中文.app/Contents/Resources/UPSTREAM-LICENSE.txt'
+          cp build-source/Compositor/ThirdParty/libwebp/libwebp-{COPYING,PATENTS}.txt 'build/Build/Products/Debug/Compositor 中文.app/Contents/Resources/'
           codesign --force --deep --sign - 'build/Build/Products/Debug/Compositor 中文.app'
           codesign --verify --deep --strict 'build/Build/Products/Debug/Compositor 中文.app'
           ditto -c -k --sequesterRsrc --keepParent 'build/Build/Products/Debug/Compositor 中文.app' dist/Compositor-ZH-preview.zip
