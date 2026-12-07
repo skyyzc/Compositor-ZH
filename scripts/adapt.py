@@ -281,4 +281,10 @@ nonisolated func compositorZh(_ value: String) -> String {
     text = path.read_text().replace('? "Lossless" :', '? compositorZh("Lossless") :')
     text = text.replace('? "At 100%, WebP is lossless: every pixel is kept, as in a PNG." :', '? compositorZh("At 100%, WebP is lossless: every pixel is kept, as in a PNG.") :')
     path.write_text(text)
+    path = output / 'Compositor/UI/BrushControls.swift'
+    path.write_text(path.read_text().replace('Label(kind.rawValue, systemImage:', 'Label(compositorZh(kind.rawValue), systemImage:'))
+    path = output / 'Compositor/UI/KeyboardShortcuts.swift'
+    text = path.read_text().replace('Text(definition.title)', 'Text(compositorZh(definition.title))').replace('Text(group)', 'Text(compositorZh(group))')
+    text = text.replace('$0.title.localizedCaseInsensitiveContains(search)', '($0.title.localizedCaseInsensitiveContains(search) || compositorZh($0.title).localizedCaseInsensitiveContains(search))')
+    path.write_text(text)
     return changes

@@ -59,6 +59,13 @@ jobs:
           -only-testing:CompositorTests/AdjustmentLayerTests
           -only-testing:CompositorTests/AdjustmentCacheTests
           -only-testing:CompositorTests/MovieFrameTests
+          -only-testing:CompositorTests/BrushKindTests
+          -only-testing:CompositorTests/FillEffectTests
+          -only-testing:CompositorTests/PSDEffectsTests
+          -only-testing:CompositorTests/PenPressureTests
+          -only-testing:CompositorTests/TabletEventPressureTests
+          -only-testing:CompositorTests/MetalWarpTests
+          -only-testing:CompositorTests/SavePromptNameTests
           -only-testing:CompositorTests/BrushTests
           -only-testing:CompositorTests/BrushIntersectionTests
           -only-testing:CompositorTests/RasterSnapshotTests
