@@ -10,14 +10,14 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - 不覆盖 /Applications/Compositor.app；中文预览为独立 local.compositor.zh。
 - 只翻译显示边界；不改文档模型、枚举 rawValue、快捷键/功能标识、用户文件名或图层名。构建成功不等于完整目标 VERIFIED。
 
-## 当前基线及交付（2026-12-10）
+## 当前基线及交付（2026-12-17）
 
-- 官方 1.9.3，固定源码 f61d552e5ffd9c9d2bb26ae099295cf3c9c6f4e9。汉化提交 d44bdb98a928ca1d2b2caecf8eaabc5bba250275。
-- 跟进滤镜/色相饱和度面板撤销重做、数值方向键及光标修复；无新增 UI 文案，复用 960 条译文，静态候选 0。Document/ProjectStore 与固定上游一致，格式仍为 24。
+- 官方 1.9.4，固定源码 22a9d26c9b1e8ac6d79db8e9e39cba2d6fdb3275。汉化提交 6a1ae3ebb8a62e349765c32ba9bf425059a01119。
+- 跟进透视裁剪、网格变形、像素化及内容填充排除区域，补齐动态/静态显示提示；词库 970 条，静态候选 0。Document/ProjectStore 与固定上游一致，格式仍为 24。
 - 保留笔刷、填充、快捷键中文搜索、设置/浅色外观及授权译文；更新页指向中文仓库，官方自动更新关闭；MCP 助手识别独立中文版。未执行真实连接或修改用户 AI 应用配置。
-- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v1.9.3-zh.preview.1) ZIP uploaded，14,389,462 字节，SHA256 ff7f4a726e2e55a27ede46347bb50bf00ad3b8cef501064cdc5aeee018075b79，附 SHA256SUMS.txt。
-- [构建 48456717700](https://github.com/skyyzc/Compositor-ZH/actions/runs/48456717700) 通过 14 项本地化检查及 63 套件、527 项云端测试（74.589 秒），TEST SUCCEEDED；新增 FilterPanelUndoTests 通过。实际布局、面板操作、绘画、压感设备和 MCP 连接待人工验收。
-- [发布 48458308468](https://github.com/skyyzc/Compositor-ZH/actions/runs/48458308468) 成功，已核对资产大小和摘要。未操作桌面、启动、安装或替换应用。
+- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v1.9.4-zh.preview.1) ZIP uploaded，14,590,395 字节，SHA256 53f388b25d145b197fe7bfedf96b54417c02cc1cad481763e20a820df505beb9，附 SHA256SUMS.txt。
+- [构建 49956410859](https://github.com/skyyzc/Compositor-ZH/actions/runs/49956410859) 通过 14 项本地化检查及 68 套件、557 项云端测试（73.109 秒），TEST SUCCEEDED；新增 PerspectiveCrop/Pixelate/SmartEdit/TransformPress/WarpMesh 套件通过。实际布局、变形/填充操作、绘画、压感设备及 MCP 连接待人工验收。
+- [发布 49958032729](https://github.com/skyyzc/Compositor-ZH/actions/runs/49958032729) 成功，已核对资产大小和摘要。未操作桌面、启动、安装或替换应用。
 
 ## 实现与证据边界
 
@@ -42,7 +42,7 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - automationId=compositor，ACTIVE，每天上海时间 10:00 返回本聊天检查官方正式发行版；版本及待处理状态无变化则保持安静，不重复构建/通知。
 - 新版本出现则继续翻译、定向回归和云端构建，仅在新产物、实质失败或必须用户操作时通知。未截图验收的版本仅发布预览；禁止自动替换用户已验收版本。
 - 任务涉及本地文件时需电脑开机、Codex 运行。
-- NEXT：等待用户对 1.9.3 滤镜撤销/数值调整及既有界面的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
+- NEXT：等待用户对 1.9.4 透视裁剪、网格变形、像素化/填充及既有界面的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
 
 ## 本轮变更 1.6.3 → 1.6.4（2026-11-05）
 
