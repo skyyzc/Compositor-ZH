@@ -961,3 +961,13 @@ Airbrush	喷笔
 Pen	钢笔
 Pencil	铅笔
 The Airbrush is soft, with Hardness to firm it up. The Pen lays smooth ink that tapers; the Pencil lays graphite that builds up on the paper’s grain	喷笔笔触柔和，可提高硬度使边缘清晰。钢笔绘制平滑且逐渐收尖的墨线；铅笔在纸张纹理上叠加石墨笔触。
+Exclude Areas…	排除区域…
+Clear Exclusions	清除排除区域
+Drag over anything the fill should avoid copying.	拖动框选填充时应避免复制的内容。
+Undo Last	撤销上一步
+Reset Warp	重置变形
+Drag squares to reshape or circles to bend edges. Option-click a square to pin or release it.	拖动方形控制点调整形状，拖动圆形控制点弯曲边缘。按住 Option 单击方形控制点可固定或释放。
+Warp a single image layer with a mesh	使用网格对单个图像图层进行变形
+Warp	变形
+Pixelate	像素化
+Cell Size	像素块大小
