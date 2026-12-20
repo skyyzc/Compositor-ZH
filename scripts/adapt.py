@@ -305,4 +305,12 @@ nonisolated func compositorZh(_ value: String) -> String {
         expression = ' + " › " + '.join('compositorZh("' + part + '")' for part in parts)
         tail = tail.replace('"' + english + '"', expression)
     path.write_text(head + tail)
+    path = output / 'CompositorTests/FilterMenuTests.swift'
+    text = path.read_text()
+    for english in ['Filter › Vignette…', 'Filter › Gaussian Blur…', 'Layer › New Adjustment Layer › Gaussian Blur…', 'Filter › Retro Print…']:
+        expression = ' + " › " + '.join('compositorZh("' + part + '")' for part in english.split(' › '))
+        text = text.replace('"' + english + '"', expression)
+    text = text.replace('query: "gaussian blur"', 'query: compositorZh("Gaussian Blur")')
+    text = text.replace('withTitle: "Filter"', 'withTitle: compositorZh("Filter")').replace('withTitle: "Retro Print…"', 'withTitle: compositorZh("Retro Print…")')
+    path.write_text(text)
     return changes
