@@ -287,4 +287,9 @@ nonisolated func compositorZh(_ value: String) -> String {
     text = path.read_text().replace('Text(definition.title)', 'Text(compositorZh(definition.title))').replace('Text(group)', 'Text(compositorZh(group))')
     text = text.replace('$0.title.localizedCaseInsensitiveContains(search)', '($0.title.localizedCaseInsensitiveContains(search) || compositorZh($0.title).localizedCaseInsensitiveContains(search))')
     path.write_text(text)
+    path = output / 'Compositor/UI/CompositorSettingsView.swift'
+    text = path.read_text().replace('Text(name)', 'Text(compositorZh(name))')
+    text = text.replace('Text("Hidden filters are still available in Search Commands', 'Text("隐藏的滤镜仍可通过“搜索命令”使用')
+    text = text.replace(r'Toggle("Show \(name) in menus",', r'Toggle("在菜单中显示\(compositorZh(name))",')
+    path.write_text(text)
     return changes

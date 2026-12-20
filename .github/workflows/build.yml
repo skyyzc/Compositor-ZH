@@ -55,6 +55,9 @@ jobs:
           -only-testing:CompositorTests/SmartEditTests
           -only-testing:CompositorTests/TransformPressTests
           -only-testing:CompositorTests/WarpMeshTests
+          -only-testing:CompositorTests/FilterMenuTests
+          -only-testing:CompositorTests/FinishingFilterTests
+          -only-testing:CompositorTests/CommandPaletteTests
           -only-testing:CompositorTests/FilterTests
           -only-testing:CompositorTests/GIFLayerTests
           -only-testing:CompositorTests/GIFPreviewPlaybackTests

@@ -971,3 +971,18 @@ Warp a single image layer with a mesh	使用网格对单个图像图层进行变
 Warp	变形
 Pixelate	像素化
 Cell Size	像素块大小
+Retro Print	复古印刷
+Dot Size	网点大小
+Ink	油墨
+Color Separation	分色偏移
+Distress	磨损
+Filters	滤镜
+Filter & Adjustment Layer	滤镜与调整图层
+Filter Only	仅滤镜
+Raise the threshold to make only the brightest areas cast a glow	提高阈值，使只有最亮区域产生辉光
+Spacing of the diagonal halftone dots in layer pixels	斜向半调网点的间距，以图层像素为单位
+Strength of the halftone, deep shadows and warm paper highlights	半调效果、深色阴影和暖色纸张高光的强度
+Fine colored grain, strongest in the midtones	细腻的彩色颗粒，在中间调最明显
+Offset the printing plates to give dots and edges colored fringes	偏移印版，使网点和边缘呈现彩色边缘
+Add flecks and fine scratches where the ink has worn away	在油墨磨损处添加斑点与细小划痕
+Spread light from bright areas beneath the printed texture	在印刷纹理下方扩散亮部光线
