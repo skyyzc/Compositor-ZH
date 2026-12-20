@@ -5,7 +5,7 @@ root = pathlib.Path(__file__).resolve().parents[1]
 repo = os.environ['GITHUB_REPOSITORY']
 run = os.environ['BUILD_RUN']
 tag = os.environ['RELEASE_TAG']
-if repo != 'skyyzc/Compositor-ZH' or not run.isdigit() or not re.fullmatch(r'v\d+\.\d+\.\d+-zh\.preview\.\d+', tag):
+if repo != 'skyyzc/Compositor-ZH' or not run.isdigit() or not re.fullmatch(r'v\d+\.\d+(?:\.\d+)?-zh\.preview\.\d+', tag):
     raise SystemExit('Unexpected publication inputs')
 def command(*args):
     subprocess.run(args, check=True)
