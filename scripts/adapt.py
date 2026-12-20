@@ -304,6 +304,7 @@ nonisolated func compositorZh(_ value: String) -> String {
         parts = english.split(' › ')
         expression = ' + " › " + '.join('compositorZh("' + part + '")' for part in parts)
         tail = tail.replace('"' + english + '"', expression)
+    tail = tail.replace('$0.title ==', 'compositorZh($0.title) ==')
     path.write_text(head + tail)
     path = output / 'CompositorTests/FilterMenuTests.swift'
     text = path.read_text()
