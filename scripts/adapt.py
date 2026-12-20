@@ -313,4 +313,8 @@ nonisolated func compositorZh(_ value: String) -> String {
     text = text.replace('query: "gaussian blur"', 'query: compositorZh("Gaussian Blur")')
     text = text.replace('withTitle: "Filter"', 'withTitle: compositorZh("Filter")').replace('withTitle: "Retro Print…"', 'withTitle: compositorZh("Retro Print…")')
     path.write_text(text)
+    path = output / 'Compositor/UI/CommandPalette.swift'
+    text = path.read_text().replace('let title = titles.joined(separator: " › ")', 'let title = titles.map { compositorZh($0) }.joined(separator: " › ")')
+    text = text.replace('!skipping.contains(item.title)', '!skipping.contains(item.title) && !skipping.map { compositorZh($0) }.contains(compositorZh(item.title))')
+    path.write_text(text)
     return changes
