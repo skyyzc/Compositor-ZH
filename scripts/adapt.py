@@ -292,4 +292,17 @@ nonisolated func compositorZh(_ value: String) -> String {
     text = text.replace('Text("Hidden filters are still available in Search Commands', 'Text("隐藏的滤镜仍可通过“搜索命令”使用')
     text = text.replace(r'Toggle("Show \(name) in menus",', r'Toggle("在菜单中显示\(compositorZh(name))",')
     path.write_text(text)
+    path = output / 'Compositor/UI/CommandPalette.swift'
+    text = path.read_text().replace('"Filter › \(kind.rawValue)…"', '"\(compositorZh("Filter")) › \(compositorZh(kind.rawValue))…"')
+    text = text.replace('"Layer › New Adjustment Layer › \(kind.rawValue)…"', '"\(compositorZh("Layer")) › \(compositorZh("New Adjustment Layer")) › \(compositorZh(kind.rawValue))…"')
+    path.write_text(text)
+    path = output / 'CompositorTests/CommandPaletteTests.swift'
+    text = path.read_text()
+    start = text.index('func realMenuBarRunsItsCommands')
+    head, tail = text[:start], text[start:]
+    for english in ['Filter › Gaussian Blur…', 'View › Search Commands…', 'View › Zoom In', 'View › Pixel Grid (800% and above)', 'View', 'Pixel Grid (800% and above)']:
+        parts = english.split(' › ')
+        expression = ' + " › " + '.join('compositorZh("' + part + '")' for part in parts)
+        tail = tail.replace('"' + english + '"', expression)
+    path.write_text(head + tail)
     return changes
