@@ -10,14 +10,15 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - 不覆盖 /Applications/Compositor.app；中文预览为独立 local.compositor.zh。
 - 只翻译显示边界；不改文档模型、枚举 rawValue、快捷键/功能标识、用户文件名或图层名。构建成功不等于完整目标 VERIFIED。
 
-## 当前基线及交付（2026-12-18）
+## 当前基线及交付（2026-12-20）
 
-- 官方 1.9.5，固定源码 e2b9831308bbfbaa5cd955f1e86c9e56e61139ba。汉化提交 72d068c9c8d3e897e0c522506ebe61cc2ab10421。
-- 跟进网格变形曲面和拖动行为改进，无新增 UI 文案；复用 970 条译文，静态候选 0。Document/ProjectStore 与固定上游一致，格式仍为 24。
-- 保留笔刷、填充、快捷键中文搜索、设置/浅色外观及授权译文；更新页指向中文仓库，官方自动更新关闭；MCP 助手识别独立中文版。未执行真实连接或修改用户 AI 应用配置。
-- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v1.9.5-zh.preview.1) ZIP uploaded，14,605,021 字节，SHA256 d8aa8dff9b2e32428be3d5769610c5b8680a8011b439ccea9a3a188807bc9f16，附 SHA256SUMS.txt。
-- [构建 50206541489](https://github.com/skyyzc/Compositor-ZH/actions/runs/50206541489) 通过 14 项本地化检查及 68 套件、561 项云端测试（83.817 秒），TEST SUCCEEDED；WarpMeshTests、TransformPressTests 新增回归通过。实际布局、变形拖动、绘画、压感设备及 MCP 连接待人工验收。
-- [发布 50208108827](https://github.com/skyyzc/Compositor-ZH/actions/runs/50208108827) 成功，已核对资产大小和摘要。未操作桌面、启动、安装或替换应用。
+- 官方 2.0，固定源码 817594816d601c3177acf0615db7a12e74b2c89f。汉化提交 55cbdb296cf421316c2ece2d88afa61bfdbb3ee4。
+- 新增复古印刷滤镜及参数译文，适配滤镜菜单可见性设置、隐藏滤镜命令搜索和动态菜单路径。985 条译文、静态候选 0。Document/ProjectStore 与固定上游一致，格式升至 25。
+- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v2.0-zh.preview.1) ZIP uploaded，14,677,039 字节，SHA256 ab9da0c958ac0e32995ec5e4a97e5cebb8b10f2987a88644b3f143d9c4d76c3e，附 SHA256SUMS.txt。
+- [构建 50640637208](https://github.com/skyyzc/Compositor-ZH/actions/runs/50640637208) success；14 项本地化检查通过，71 套件、582 项云端相关测试通过（78.703 秒），TEST SUCCEEDED。新增 FilterMenuTests、FinishingFilterTests、CommandPaletteTests；体积光样图/计时 opt-in 主体未运行。
+- 首轮回归暴露英文菜单预期及混合语言菜单查找，已适配显示边界和测试的显示比较，保留功能断言与原动作路径；最终相关回归通过。
+- [发布 50641944837](https://github.com/skyyzc/Compositor-ZH/actions/runs/50641944837) success，核对两项资产 uploaded 及 ZIP 大小、摘要。发布脚本兼容官方两段版本号 2.0，保留旧三段版本校验。未操作桌面、启动、安装或替换应用。
+- 实际中文布局、复古印刷效果、菜单设置及编辑体验待用户截图与人工操作验收，整体仍 PARTIAL；旧版和原版均保留。项目副本用于格式 25 试用。
 
 ## 实现与证据边界
 
@@ -37,20 +38,12 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - GITHUB_TOKEN 创建 Release 曾遭 403；已验证使用用户连接创建发行记录、云端仅上传资产可行。不得把用户令牌上传为仓库秘密。
 - 本机下载曾多次 TLS 超时；使用云端发布，避免下载后再上传。不要因下载问题修改网络或安全设置。
 
-## 当前工作：2.0 迁移（2026-12-20）
-
-- 官方 2.0 固定源码 817594816d601c3177acf0615db7a12e74b2c89f；以 upstream.json 为准确提交来源。
-- 已实现复古印刷滤镜、滤镜菜单可见性设置及隐藏命令搜索显示适配，词库 985 条、静态候选 0，本地 14 项检查通过；项目格式 25。
-- 云端回归新增 FilterMenuTests、FinishingFilterTests、CommandPaletteTests，共 71 套件、582 项。此前运行暴露英文菜单断言及混合语言菜单查找问题，已保留功能断言并适配显示比较。
-- 最新汉化提交 55cbdb296cf421316c2ece2d88afa61bfdbb3ee4，[构建 50640637208](https://github.com/skyyzc/Compositor-ZH/actions/runs/50640637208) 运行中，尚未发布 2.0；不得视为通过。1.9.5 仍为当前可下载基线。
-- NEXT：检查该轮回归，失败则修复；成功后发布 v2.0-zh.preview.1、核对云端资产并更新本状态及 README。无新增人工 UI 验收。
-
 ## 持续任务及 NEXT
 
 - automationId=compositor，ACTIVE，每天上海时间 10:00 返回本聊天检查官方正式发行版；版本及待处理状态无变化则保持安静，不重复构建/通知。
 - 新版本出现则继续翻译、定向回归和云端构建，仅在新产物、实质失败或必须用户操作时通知。未截图验收的版本仅发布预览；禁止自动替换用户已验收版本。
 - 任务涉及本地文件时需电脑开机、Codex 运行。
-- NEXT：等待用户对 1.9.5 网格变形拖动及既有界面的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
+- NEXT：等待用户对 2.0 复古印刷、滤镜菜单设置及既有界面的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
 
 ## 本轮变更 1.6.3 → 1.6.4（2026-11-05）
 
