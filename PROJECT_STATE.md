@@ -38,6 +38,13 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - GITHUB_TOKEN 创建 Release 曾遭 403；已验证使用用户连接创建发行记录、云端仅上传资产可行。不得把用户令牌上传为仓库秘密。
 - 本机下载曾多次 TLS 超时；使用云端发布，避免下载后再上传。不要因下载问题修改网络或安全设置。
 
+## 当前工作：2.1 迁移（2026-12-22）
+
+- 官方 v2.1 固定源码 1d06b6269c569df00344325f90b9cc8f6f2b1402；重点为编辑/存取/PSD/Camera Raw 性能、撤销容量、跨项目图层位置和视频播放。
+- 检查变化的 UI 与动态错误提示，无新增英文显示词条；复用 985 条译文、静态候选 0，14 项本地化边界检查通过。未修改上游文档/项目存储模型。
+- 云端增加 CameraRawApplyTests、CanvasFirstFrameTests、LargeHistoryTests、MoviePlaybackTests、PerformanceBehaviorTests、ProjectWorkspaceTests。真实 RAW 文件/视频性能与历史压力测试的 opt-in 主体不作为通过证据。
+- 当前 IMPLEMENTED_NOT_VERIFIED：等待完整相关云端回归；通过后发布 v2.1-zh.preview.1，并核对资产、更新本状态和下载入口。2.0 仍为可下载基线。
+
 ## 持续任务及 NEXT
 
 - automationId=compositor，ACTIVE，每天上海时间 10:00 返回本聊天检查官方正式发行版；版本及待处理状态无变化则保持安静，不重复构建/通知。

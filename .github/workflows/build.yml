@@ -114,6 +114,12 @@ jobs:
           -only-testing:CompositorTests/StrokeEffectTests
           -only-testing:CompositorTests/ImageSourceTests
           -only-testing:CompositorTests/CameraRawSliderTests
+          -only-testing:CompositorTests/CameraRawApplyTests
+          -only-testing:CompositorTests/CanvasFirstFrameTests
+          -only-testing:CompositorTests/LargeHistoryTests
+          -only-testing:CompositorTests/MoviePlaybackTests
+          -only-testing:CompositorTests/PerformanceBehaviorTests
+          -only-testing:CompositorTests/ProjectWorkspaceTests
       - name: Package preview
         run: |
           mkdir -p dist
