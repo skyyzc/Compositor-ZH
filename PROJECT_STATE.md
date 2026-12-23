@@ -10,15 +10,15 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - 不覆盖 /Applications/Compositor.app；中文预览为独立 local.compositor.zh。
 - 只翻译显示边界；不改文档模型、枚举 rawValue、快捷键/功能标识、用户文件名或图层名。构建成功不等于完整目标 VERIFIED。
 
-## 当前基线及交付（2026-12-22）
+## 当前基线及交付（2026-12-23）
 
-- 官方 2.1，固定源码 1d06b6269c569df00344325f90b9cc8f6f2b1402。汉化提交 7c5f1019bdc7cf21c0145d0ea9f8a59eb17980f9。
-- 跟进编辑、存取、PSD、Camera Raw、撤销容量、跨项目图层位置和视频播放改进。逐项检查变化的 UI 与动态提示，无新增显示词条；复用 985 条译文、静态候选 0。Document/ProjectStore 与固定上游一致，格式仍为 25。
-- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v2.1-zh.preview.1) ZIP uploaded，14,773,915 字节，SHA256 5925ccd99e21d72986cc5b2a56a888dd582612370ebe8abc0ef359dfd19b8557，附 SHA256SUMS.txt。
-- [构建 50950735960](https://github.com/skyyzc/Compositor-ZH/actions/runs/50950735960) success；14 项本地化边界检查通过，77 套件、626 项云端相关测试通过（69.635 秒），TEST SUCCEEDED。新增 CameraRawApplyTests、CanvasFirstFrameTests、LargeHistoryTests、MoviePlaybackTests、PerformanceBehaviorTests、ProjectWorkspaceTests，覆盖合成图一致性、跨项目位置、控件切换、视频复制和撤销行为。
+- 官方 2.1.1，固定源码 6fe28ab920c6e558461f92f90643f779501d1478。汉化提交 2b5c4d229539720920273ad1c83ff6ed136dad57。
+- 跟进裁剪、修边、画布/图像尺寸调整后视频图层信息保留，以及高斯、动感、渐变模糊调整图层的画布边缘修正。上游无 UI/显示文案变化，复用 985 条译文、静态候选 0。Document/ProjectStore 与固定上游一致，格式仍为 25。
+- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v2.1.1-zh.preview.1) ZIP uploaded，14,785,721 字节，SHA256 e15c7609cde66575215316658e223536fb5782aa0e9c909a958b36b46b911810，附 SHA256SUMS.txt。
+- [构建 51224309065](https://github.com/skyyzc/Compositor-ZH/actions/runs/51224309065) success；14 项本地化边界检查通过，78 套件、631 项云端相关测试通过（84.131 秒），TEST SUCCEEDED。新增 BlurLayerEdgeTests，MoviePlaybackTests 新增裁剪/尺寸变化保留视频信息检查通过；保留 Camera Raw、跨项目位置、控件切换等既有回归。
 - 真实 RAW 文件、视频播放性能、历史压力及体积光样图/计时的 opt-in 主体未运行，不能以测试计数宣称已验证真实照片性能或完整 UI。
-- [发布 50952848099](https://github.com/skyyzc/Compositor-ZH/actions/runs/50952848099) success，核对两项资产 uploaded 及 ZIP 大小、摘要。未操作桌面、启动、安装或替换应用。
-- 实际中文布局、复古印刷效果、菜单设置及编辑体验仍待用户截图与人工操作验收，整体 PARTIAL；原版与既有预览保留。建议用项目副本试用格式 25。
+- [发布 51226297679](https://github.com/skyyzc/Compositor-ZH/actions/runs/51226297679) success，核对两项资产 uploaded 及 ZIP 大小、摘要。发布排队约 10 分钟，实际任务 20 秒成功，未重复构建。未操作桌面、启动、安装或替换应用。
+- 实际中文布局、滤镜效果、菜单设置及编辑/播放体验仍待用户截图与人工操作验收，整体 PARTIAL；原版与既有预览保留。建议用项目副本试用格式 25。
 
 ## 实现与证据边界
 
@@ -38,18 +38,12 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - GITHUB_TOKEN 创建 Release 曾遭 403；已验证使用用户连接创建发行记录、云端仅上传资产可行。不得把用户令牌上传为仓库秘密。
 - 本机下载曾多次 TLS 超时；使用云端发布，避免下载后再上传。不要因下载问题修改网络或安全设置。
 
-## 当前工作：2.1.1 迁移（2026-12-23）
-
-- 官方 v2.1.1 固定源码 6fe28ab920c6e558461f92f90643f779501d1478。修复裁剪/修边/调整画布后视频图层播放，以及高斯/动感/渐变模糊调整图层的画布边缘。
-- 变化集中于模型、IO、渲染；无 UI 文件或显示文案变化。复用 985 条译文，保留官方文档模型和标识。
-- 增加 BlurLayerEdgeTests，保留已覆盖 MoviePlaybackTests、裁剪/调整尺寸/项目回归。当前 IMPLEMENTED_NOT_VERIFIED，待本地和云端回归通过后发布 v2.1.1-zh.preview.1。2.1 仍为可下载基线。
-
 ## 持续任务及 NEXT
 
 - automationId=compositor，ACTIVE，每天上海时间 10:00 返回本聊天检查官方正式发行版；版本及待处理状态无变化则保持安静，不重复构建/通知。
 - 新版本出现则继续翻译、定向回归和云端构建，仅在新产物、实质失败或必须用户操作时通知。未截图验收的版本仅发布预览；禁止自动替换用户已验收版本。
 - 任务涉及本地文件时需电脑开机、Codex 运行。
-- NEXT：等待用户对 2.1 中文布局、跨项目操作及既有滤镜/设置界面的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
+- NEXT：等待用户对 2.1.1 中文布局、视频裁剪/调整尺寸及模糊边缘的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
 
 ## 本轮变更 1.6.3 → 1.6.4（2026-11-05）
 
