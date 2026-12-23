@@ -59,6 +59,7 @@ jobs:
           -only-testing:CompositorTests/FinishingFilterTests
           -only-testing:CompositorTests/CommandPaletteTests
           -only-testing:CompositorTests/FilterTests
+          -only-testing:CompositorTests/BlurLayerEdgeTests
           -only-testing:CompositorTests/GIFLayerTests
           -only-testing:CompositorTests/GIFPreviewPlaybackTests
           -only-testing:CompositorTests/LensEffectsTests
