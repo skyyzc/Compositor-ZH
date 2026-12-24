@@ -119,6 +119,7 @@ jobs:
           -only-testing:CompositorTests/CanvasFirstFrameTests
           -only-testing:CompositorTests/LargeHistoryTests
           -only-testing:CompositorTests/MoviePlaybackTests
+          -only-testing:CompositorTests/MovieExportTests
           -only-testing:CompositorTests/PerformanceBehaviorTests
           -only-testing:CompositorTests/ProjectWorkspaceTests
       - name: Package preview

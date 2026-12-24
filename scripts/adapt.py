@@ -318,4 +318,18 @@ nonisolated func compositorZh(_ value: String) -> String {
     text = path.read_text().replace('let title = titles.joined(separator: " › ")', 'let title = titles.map { compositorZh($0) }.joined(separator: " › ")')
     text = text.replace('!skipping.contains(item.title)', '!skipping.contains(item.title) && !skipping.map { compositorZh($0) }.contains(compositorZh(item.title))')
     path.write_text(text)
+    # 2.2: movie quality needs its own captions: High/Low elsewhere mean range limits.
+    path = output / 'Compositor/UI/ExportAsSheet.swift'
+    text = path.read_text().replace(
+        r'ForEach(MovieQuality.allCases, id: \.self) { Text(compositorZh($0.rawValue)).tag($0) }',
+        r'ForEach(MovieQuality.allCases, id: \.self) { Text(compositorZh($0 == .high ? "High Quality" : $0 == .medium ? "Medium Quality" : "Low Quality")).tag($0) }')
+    text = text.replace('Text("About " +', 'Text(compositorZh("About ") +')
+    path.write_text(text)
+    path = output / 'Compositor/IO/MovieExporter.swift'
+    text = path.read_text().replace(
+        'case .tooLarge: "MOV export supports up to 8,192 pixels per side. Export a smaller size."',
+        'case .tooLarge: compositorZh("MOV export supports up to 8,192 pixels per side. Export a smaller size.")')
+    text = text.replace(r'The movie for “\(name)” can’t be found. Right-click its timeline to relink it, then export again.',
+                        r'找不到“\(name)”对应的视频。请右键单击其时间轴重新链接，然后再次导出。')
+    path.write_text(text)
     return changes

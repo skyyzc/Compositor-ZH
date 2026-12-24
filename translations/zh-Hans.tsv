@@ -986,3 +986,11 @@ Fine colored grain, strongest in the midtones	细腻的彩色颗粒，在中间�
 Offset the printing plates to give dots and edges colored fringes	偏移印版，使网点和边缘呈现彩色边缘
 Add flecks and fine scratches where the ink has worn away	在油墨磨损处添加斑点与细小划痕
 Spread light from bright areas beneath the printed texture	在印刷纹理下方扩散亮部光线
+Medium and Low make a smaller file at the same size in pixels	中等质量和低质量可在保持像素尺寸不变的情况下减小文件
+About 	约 
+An estimate: plain footage takes less, busy footage can take more	估算大小：画面简单时文件较小，画面复杂时可能更大
+Plays the longest movie layer, with its sound	播放时长最长的视频图层，并保留其声音
+High Quality	高质量
+Medium Quality	中等质量
+Low Quality	低质量
+MOV export supports up to 8,192 pixels per side. Export a smaller size.	MOV 导出支持每边最多 8,192 像素。请减小导出尺寸。

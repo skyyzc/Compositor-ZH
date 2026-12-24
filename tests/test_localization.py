@@ -9,6 +9,17 @@ class LocalizationRegression(unittest.TestCase):
     def read(self, path):
         return (ROOT / 'build-source/Compositor' / path).read_text()
 
+    def test_movie_export_display_preserves_quality_and_layer_names(self):
+        sheet = self.read('UI/ExportAsSheet.swift')
+        self.assertIn('Text(compositorZh($0 == .high ? "High Quality"', sheet)
+        self.assertIn('Text(compositorZh("About ") +', sheet)
+        self.assertIn('"Low Quality")).tag($0)', sheet)
+        movie = self.read('IO/MovieExporter.swift')
+        self.assertIn('case high = "High", medium = "Medium", low = "Low"', movie)
+        self.assertIn('case .tooLarge: compositorZh("MOV export supports', movie)
+        self.assertIn(r'找不到“\(name)”对应的视频。', movie)
+        self.assertIn('case .missing(let name):', movie)
+
     def test_screenshot_captions_use_translator(self):
         canvas = self.read('UI/NewCanvasSheet.swift')
         self.assertIn('Text(compositorZh(title))', canvas)  # dimension and CyclePill
