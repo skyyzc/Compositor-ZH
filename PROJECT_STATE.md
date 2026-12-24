@@ -10,15 +10,15 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - 不覆盖 /Applications/Compositor.app；中文预览为独立 local.compositor.zh。
 - 只翻译显示边界；不改文档模型、枚举 rawValue、快捷键/功能标识、用户文件名或图层名。构建成功不等于完整目标 VERIFIED。
 
-## 当前基线及交付（2026-12-23）
+## 当前基线及交付（2026-12-24）
 
-- 官方 2.1.1，固定源码 6fe28ab920c6e558461f92f90643f779501d1478。汉化提交 2b5c4d229539720920273ad1c83ff6ed136dad57。
-- 跟进裁剪、修边、画布/图像尺寸调整后视频图层信息保留，以及高斯、动感、渐变模糊调整图层的画布边缘修正。上游无 UI/显示文案变化，复用 985 条译文、静态候选 0。Document/ProjectStore 与固定上游一致，格式仍为 25。
-- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v2.1.1-zh.preview.1) ZIP uploaded，14,785,721 字节，SHA256 e15c7609cde66575215316658e223536fb5782aa0e9c909a958b36b46b911810，附 SHA256SUMS.txt。
-- [构建 51224309065](https://github.com/skyyzc/Compositor-ZH/actions/runs/51224309065) success；14 项本地化边界检查通过，78 套件、631 项云端相关测试通过（84.131 秒），TEST SUCCEEDED。新增 BlurLayerEdgeTests，MoviePlaybackTests 新增裁剪/尺寸变化保留视频信息检查通过；保留 Camera Raw、跨项目位置、控件切换等既有回归。
-- 真实 RAW 文件、视频播放性能、历史压力及体积光样图/计时的 opt-in 主体未运行，不能以测试计数宣称已验证真实照片性能或完整 UI。
-- [发布 51226297679](https://github.com/skyyzc/Compositor-ZH/actions/runs/51226297679) success，核对两项资产 uploaded 及 ZIP 大小、摘要。发布排队约 10 分钟，实际任务 20 秒成功，未重复构建。未操作桌面、启动、安装或替换应用。
-- 实际中文布局、滤镜效果、菜单设置及编辑/播放体验仍待用户截图与人工操作验收，整体 PARTIAL；原版与既有预览保留。建议用项目副本试用格式 25。
+- 官方 2.2，固定源码 e966bb87ab719e629a09698ddc0cfe90af9d7a60。汉化提交 ccd6fa572903e0e96759feba78bcb2406bc42034。
+- 新增 MOV 导出汉化：质量选项、大小估算、声音说明与缺失视频/尺寸超限提示。High/Low 在旧词库表示上限/下限，MOV 改用独立质量译名，保留 MovieQuality.rawValue、格式标识与用户图层名。993 条译文、静态候选 0。Document/ProjectStore 与固定上游一致，格式仍为 25。
+- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v2.2-zh.preview.1) ZIP uploaded，14,861,591 字节，SHA256 de2ade572c81b886873c2a854d67164a84208aa95d26af16f7ef49278f5407c8，附 SHA256SUMS.txt。
+- [构建 51487642650](https://github.com/skyyzc/Compositor-ZH/actions/runs/51487642650) attempt 2 success；15 项本地化边界检查通过，79 套件、639 项云端相关测试通过（186.961 秒），TEST SUCCEEDED。新增 MovieExportTests，覆盖合成导出、质量/尺寸、取消与窗口导出流程；保留既有相关回归。
+- [发布 51491762692](https://github.com/skyyzc/Compositor-ZH/actions/runs/51491762692) attempt 2 success，核对两项资产 uploaded 及 ZIP 大小、摘要。构建/发布首次均因 GitHub hosted runner 未分配而无步骤执行，macOS arm64 容量不足；各重试一次后成功。未修改运行器配置或降低检查要求。
+- 真实 RAW 文件、视频播放/导出性能、历史压力及体积光样图/计时的 opt-in 主体未运行；测试使用合成视频，不视为真实素材或完整中文 UI 验收。
+- 实际中文布局、MOV 真实素材导出及编辑/播放体验仍待用户截图与人工试用，整体 PARTIAL；未操作桌面、启动、安装或替换应用，原版与既有预览保留。建议用项目副本试用格式 25。
 
 ## 实现与证据边界
 
@@ -38,18 +38,12 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - GITHUB_TOKEN 创建 Release 曾遭 403；已验证使用用户连接创建发行记录、云端仅上传资产可行。不得把用户令牌上传为仓库秘密。
 - 本机下载曾多次 TLS 超时；使用云端发布，避免下载后再上传。不要因下载问题修改网络或安全设置。
 
-## 当前工作：2.2 迁移（2026-12-24）
-
-- 官方 v2.2 固定源码 e966bb87ab719e629a09698ddc0cfe90af9d7a60，新增带图层、调整及声音的 MOV 导出、质量选项和大小预估。
-- 补充导出说明、质量等级、文件大小估算及缺失视频/尺寸超限提示。质量选项使用上下文译名，保留 MovieQuality.rawValue、导出标识与用户图层名。993 条译文、静态候选 0。
-- 增加本地显示边界回归和云端 MovieExportTests。当前 IMPLEMENTED_NOT_VERIFIED；待本地、云端回归通过后发布 v2.2-zh.preview.1，2.1.1 仍为可下载基线。真实 UI、导出体验和性能待人工验收。
-
 ## 持续任务及 NEXT
 
 - automationId=compositor，ACTIVE，每天上海时间 10:00 返回本聊天检查官方正式发行版；版本及待处理状态无变化则保持安静，不重复构建/通知。
 - 新版本出现则继续翻译、定向回归和云端构建，仅在新产物、实质失败或必须用户操作时通知。未截图验收的版本仅发布预览；禁止自动替换用户已验收版本。
 - 任务涉及本地文件时需电脑开机、Codex 运行。
-- NEXT：等待用户对 2.1.1 中文布局、视频裁剪/调整尺寸及模糊边缘的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
+- NEXT：等待用户对 2.2 MOV 导出质量/大小估算界面、真实素材导出及既有界面的截图与实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
 
 ## 本轮变更 1.6.3 → 1.6.4（2026-11-05）
 
