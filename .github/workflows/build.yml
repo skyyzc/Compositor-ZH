@@ -114,6 +114,9 @@ jobs:
           -only-testing:CompositorTests/TransformTests
           -only-testing:CompositorTests/StrokeEffectTests
           -only-testing:CompositorTests/ImageSourceTests
+          -only-testing:CompositorTests/CameraRawPresetTests
+          -only-testing:CompositorTests/CursorTests
+          -only-testing:CompositorTests/ToolbarLayoutTests
           -only-testing:CompositorTests/CameraRawSliderTests
           -only-testing:CompositorTests/CameraRawApplyTests
           -only-testing:CompositorTests/CanvasFirstFrameTests

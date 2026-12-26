@@ -332,4 +332,22 @@ nonisolated func compositorZh(_ value: String) -> String {
     text = text.replace(r'The movie for “\(name)” can’t be found. Right-click its timeline to relink it, then export again.',
                         r'找不到“\(name)”对应的视频。请右键单击其时间轴重新链接，然后再次导出。')
     path.write_text(text)
+    path = output / 'Compositor/UI/CameraRawPresetMenu.swift'
+    text = path.read_text().replace('Text(compositorZh(title))', 'Text(current == nil ? compositorZh("Presets") : title)')
+    text = text.replace('.accessibilityValue(current?.name ?? "None")', '.accessibilityValue(current?.name ?? compositorZh("None"))')
+    text = text.replace(r'Delete “\(name)”?', r'删除“\(name)”？').replace(r'Rename \(name)', r'重命名\(name)').replace(r'Delete \(name)', r'删除\(name)')
+    path.write_text(text)
+    path = output / 'Compositor/UI/CameraRawPresetMenu.swift'
+    text = path.read_text().replace('failure = error.localizedDescription;', 'failure = presetFailure(error);')
+    text += r'''
+private func presetFailure(_ error: Error) -> String {
+    guard let error = error as? CameraRawPresetError else { return error.localizedDescription }
+    switch error {
+    case .invalidName: return "预设名称须为 1 至 \(CameraRawPresetStore.nameLimit) 个字符。"
+    case .nameTaken(let name): return "已存在名为“\(name)”的预设。"
+    case .missing(let name): return "不存在名为“\(name)”的预设。"
+    }
+}
+'''
+    path.write_text(text)
     return changes

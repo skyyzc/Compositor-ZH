@@ -38,6 +38,11 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - GITHUB_TOKEN 创建 Release 曾遭 403；已验证使用用户连接创建发行记录、云端仅上传资产可行。不得把用户令牌上传为仓库秘密。
 - 本机下载曾多次 TLS 超时；使用云端发布，避免下载后再上传。不要因下载问题修改网络或安全设置。
 
+## 当前工作：2.2.1（2026-12-26）
+
+- 固定官方 bc83bd51e8b0e5c8c853dc5cfcdeba4edde6c558，Camera Raw 预设及窗口布局修复。998 条译文、静态候选 0、15 项本地检查通过；预设名保留用户内容，错误仅在 UI 边界翻译，文档源码不变。
+- 增加 CameraRawPresetTests、CursorTests、ToolbarLayoutTests 云端回归。当前 IMPLEMENTED_NOT_VERIFIED，先检查最新 Chinese preview 运行；通过后发布 v2.2.1-zh.preview.1 并更新基线。尚未发布新版，2.2 仍可下载。
+
 ## 持续任务及 NEXT
 
 - automationId=compositor，ACTIVE，每天上海时间 10:00 返回本聊天检查官方正式发行版；版本及待处理状态无变化则保持安静，不重复构建/通知。
