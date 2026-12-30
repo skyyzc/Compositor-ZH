@@ -37,6 +37,12 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - GITHUB_TOKEN 创建 Release 曾遭 403；已验证使用用户连接创建发行记录、云端仅上传资产可行。不得把用户令牌上传为仓库秘密。
 - 本机下载曾多次 TLS 超时；使用云端发布，避免下载后再上传。不要因下载问题修改网络或安全设置。
 
+## 当前工作：2.3（2026-12-30）
+
+- 固定官方 acb4ad33d0ce8908b938942dcb3722ed86b5b8b0；新增光影笔刷、原图保存设置、笔刷预览和裁剪修复。格式升至 28，使用项目副本试用。
+- 补充笔刷提示及保存设置文案，1005 条词条、静态候选 0、15 项本地检查通过（最后上下文译名修改需再次验证）。Light 笔刷独立显示“光影”，不沿用亮部译名。
+- 新增 LightBrushTests、DirectImageSaveTests、FilterColorTests 云端回归。当前 IMPLEMENTED_NOT_VERIFIED；检查最新 Chinese preview，修复失败后发布 v2.3-zh.preview.1。2.2.1 仍为可下载基线。
+
 ## 持续任务及 NEXT
 
 - automationId=compositor，ACTIVE，每天上海时间 10:00 返回本聊天检查官方正式发行版；版本及待处理状态无变化则保持安静，不重复构建/通知。

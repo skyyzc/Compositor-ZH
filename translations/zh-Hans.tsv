@@ -999,3 +999,10 @@ Presets	预设
 No presets yet	尚无预设
 New preset name	新预设名称
 Save these settings as a preset	将当前设置保存为预设
+Save edits to original images	将编辑保存到原图
+JPEG quality	JPEG 质量
+Open a compatible PNG or JPEG, then press ⌘S to overwrite the original. Layered images and unsupported edits save as .comp projects.	打开兼容的 PNG 或 JPEG 后，按 ⌘S 覆盖原图。含图层或不支持的编辑将保存为 .comp 项目。
+Airbrush has adjustable softness. Pen lays smooth, tapered ink. Pencil builds up graphite. Light dodges and burns in color.	喷枪可调整柔和度。钢笔绘制平滑渐细的墨迹。铅笔叠加石墨。光影笔刷可进行彩色减淡与加深。
+Paint the mask in black or white. Press X to switch.	用黑色或白色绘制蒙版。按 X 切换。
+Erase paint with the Light tip. Press B to paint again.	使用光影笔刷擦除笔迹。按 B 恢复绘画。
+Light reads the visible tones on this layer and below. Bright colors dodge, dark colors burn, and middle gray is neutral. Transparent areas get a glow or shadow. Press D for black and white, then X to swap.	光影笔刷读取当前图层及下方的可见色调。亮色减淡、暗色加深、中灰保持中性。透明区域会添加辉光或阴影。按 D 恢复黑白色，再按 X 交换。

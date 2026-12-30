@@ -350,4 +350,9 @@ private func presetFailure(_ error: Error) -> String {
 }
 '''
     path.write_text(text)
+    path = output / 'Compositor/UI/BrushControls.swift'
+    path.write_text(path.read_text().replace('.help(brushHelp)', '.help(compositorZh(brushHelp))').replace('Label(compositorZh(kind.rawValue),', 'Label(kind == .light ? \"光影\" : compositorZh(kind.rawValue),'))
+    path = output / 'Compositor/UI/CompositorSettingsView.swift'
+    text = path.read_text().replace('Text(directImageSaveDescription)', 'Text(compositorZh(directImageSaveDescription))').replace('.accessibilityHint(directImageSaveDescription)', '.accessibilityHint(compositorZh(directImageSaveDescription))')
+    path.write_text(text)
     return changes

@@ -76,6 +76,9 @@ jobs:
           -only-testing:CompositorTests/TabletEventPressureTests
           -only-testing:CompositorTests/MetalWarpTests
           -only-testing:CompositorTests/SavePromptNameTests
+          -only-testing:CompositorTests/LightBrushTests
+          -only-testing:CompositorTests/DirectImageSaveTests
+          -only-testing:CompositorTests/FilterColorTests
           -only-testing:CompositorTests/BrushTests
           -only-testing:CompositorTests/BrushIntersectionTests
           -only-testing:CompositorTests/RasterSnapshotTests
