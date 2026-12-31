@@ -145,10 +145,7 @@ nonisolated func compositorZh(_ value: String) -> String {
     text = text.replace('Text(edit?.committing == true ? "Applying…" : "Working…")', 'Text(compositorZh(edit?.committing == true ? "Applying…" : "Working…"))')
     path.write_text(text)
     path = output / 'Compositor/UI/ColorPickerSheet.swift'
-    text = path.read_text().replace('panel.show(title: state.target.title,', '''panel.show(title: {
-                       if case .rimLight(let index) = state.target { return "颜色选择器（光源 \\(index + 1)）" }
-                       return compositorZh(state.target.title)
-                   }(),''')
+    text = path.read_text().replace('panel.show(title: state.target.title,', 'panel.show(title: compositorZh(state.target.title),')
     path.write_text(text)
     # 1.6: layer menu strings stay on the presentation side of model commands.
     path = output / 'Compositor/CompositorApp.swift'

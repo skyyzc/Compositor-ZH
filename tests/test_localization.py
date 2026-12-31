@@ -110,8 +110,6 @@ class LocalizationRegression(unittest.TestCase):
         self.assertIn('Text("光源 \\(index + 1)")', sheet)
         self.assertIn('Text(compositorZh(edit?.committing', sheet)
         picker = self.read('UI/ColorPickerSheet.swift')
-        self.assertIn('if case .rimLight(let index) = state.target', picker)
-        self.assertIn('颜色选择器（光源 \\(index + 1)）', picker)
         terms = dict(line.split('\t') for line in (ROOT / 'translations/zh-Hans.tsv').read_text().splitlines() if line.strip())
         for key in ['Rim Light', 'Finding the subject…', 'Add Light', 'Remove this light']:
             self.assertIn(key, terms)
