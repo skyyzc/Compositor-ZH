@@ -10,14 +10,15 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - 不覆盖 /Applications/Compositor.app；中文预览为独立 local.compositor.zh。
 - 只翻译显示边界；不改文档模型、枚举 rawValue、快捷键/功能标识、用户文件名或图层名。构建成功不等于完整目标 VERIFIED。
 
-## 当前基线及交付（2026-12-27）
+## 当前基线及交付（2027-01-01）
 
-- 官方 2.2.1，固定源码 bc83bd51e8b0e5c8c853dc5cfcdeba4edde6c558；汉化提交 072c9aa7df15216d6f51d6676cff7f4b1c72cc22。
-- Camera Raw 预设菜单、保存/删除/重命名提示与错误显示汉化，预设用户名称保持原文，文档模型与标识不变。998 条译文、静态候选 0，项目格式仍为 25。
-- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v2.2.1-zh.preview.1) ZIP uploaded，15,051,238 字节，SHA256 88e19a3c7db0135b7fe43cd2c7da7f64aa3993a1e13717450337e3a936f4efd2，附 SHA256SUMS.txt。
-- [构建 51882215011](https://github.com/skyyzc/Compositor-ZH/actions/runs/51882215011) success；15 项本地检查，82 套件、666 项云端相关测试通过（152.229 秒），TEST SUCCEEDED。新增 CameraRawPresetTests、CursorTests、ToolbarLayoutTests。
-- [发布 52041223297](https://github.com/skyyzc/Compositor-ZH/actions/runs/52041223297) success，已核对资产 uploaded、大小及摘要。
-- 实际中文布局、预设使用、真实素材和 MCP 连接仍待人工验收，整体 PARTIAL。真实 RAW、视频性能、历史压力和体积光 opt-in 主体未运行。未操作桌面、启动、安装或替换应用。
+- 官方 2.3.1，固定源码 af67fb9d5ba6d2cd16dfa6c0d30815ece7eb5f90；汉化提交 f8aeee1d2825ac0cec19239513f40b5935ba921d。
+- 光影笔刷、原图保存设置及提示汉化，跟进图层效果布局简化。1005 条译文、静态候选 0，15 项本地检查通过。文档模型与上游一致，格式升至 28，须用项目副本试用。
+- [中文预览](https://github.com/skyyzc/Compositor-ZH/releases/tag/v2.3.1-zh.preview.1) ZIP uploaded，15,185,206 字节，SHA256 fdbceefb2c21a2c514f040c0b6902899d7f115c4759d02d90c81fea7d2691199，附 SHA256SUMS.txt。
+- [构建 52882714704](https://github.com/skyyzc/Compositor-ZH/actions/runs/52882714704) success；85 套件、714 项云端相关测试通过（182.759 秒），TEST SUCCEEDED，包含 LightBrushTests、DirectImageSaveTests、FilterColorTests。
+- 2.3 首轮因旧颜色选择器适配引用已删除 rimLight 分支而编译失败，已移除过期分支，保留新目标标题显示边界；最终构建和相关回归通过。
+- [发布 53072939152](https://github.com/skyyzc/Compositor-ZH/actions/runs/53072939152) success，核对资产 uploaded、大小及摘要。
+- 实际中文布局、笔刷手感、原图保存及真实素材体验仍待用户截图与人工验收，整体 PARTIAL。真实 RAW、视频性能、历史压力和体积光 opt-in 主体未运行。未操作桌面、启动、安装或替换应用；原图保存设置未在用户设备开启。
 
 ## 实现与证据边界
 
@@ -37,18 +38,12 @@ PRIMARY_GOAL：完整可用的简体中文版，并持续跟进官方正式版�
 - GITHUB_TOKEN 创建 Release 曾遭 403；已验证使用用户连接创建发行记录、云端仅上传资产可行。不得把用户令牌上传为仓库秘密。
 - 本机下载曾多次 TLS 超时；使用云端发布，避免下载后再上传。不要因下载问题修改网络或安全设置。
 
-## 当前工作：2.3.1（2026-12-31）
-
-- 官方固定 af67fb9d5ba6d2cd16dfa6c0d30815ece7eb5f90，包含 2.3 光影笔刷/原图保存和 2.3.1 图层效果布局简化。格式 28，1005 条译文、静态候选 0，15 项本地检查通过。
-- 2.3 构建 52660034155 FAILED：旧汉化仍引用已删除 ColorPickerTarget.rimLight。已移除过期分支，保持新目标标题显示边界，移除对应旧结构断言；未修改上游枚举或功能。
-- 新增 LightBrushTests、DirectImageSaveTests、FilterColorTests 回归。当前 IMPLEMENTED_NOT_VERIFIED，检查最新 Chinese preview；成功后发布 v2.3.1-zh.preview.1。2.2.1 仍为可下载基线。完整 UI 和原图保存体验待人工验收。
-
 ## 持续任务及 NEXT
 
 - automationId=compositor，ACTIVE，每天上海时间 10:00 返回本聊天检查官方正式发行版；版本及待处理状态无变化则保持安静，不重复构建/通知。
 - 新版本出现则继续翻译、定向回归和云端构建，仅在新产物、实质失败或必须用户操作时通知。未截图验收的版本仅发布预览；禁止自动替换用户已验收版本。
 - 任务涉及本地文件时需电脑开机、Codex 运行。
-- NEXT：等待用户对 2.2.1 Camera Raw 预设与既有界面的截图和实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
+- NEXT：等待用户对 2.3.1 光影笔刷、保存设置与图层效果界面的截图和实际使用反馈；有官方新版本再继续迁移。未跟踪 default.profraw 为旧会话遗留，不属于源码，未改动或提交。
 
 ## 本轮变更 1.6.3 → 1.6.4（2026-11-05）
 
